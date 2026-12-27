@@ -1,0 +1,8 @@
+{
+  "mode": "quick",
+  "port": 4194,
+  "dataDirectory": "ServerData",
+  "openBrowser": true,
+  "startupTimeoutSeconds": 95,
+  "checkIntervalSeconds": 15
+}

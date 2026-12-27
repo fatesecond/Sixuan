@@ -1,0 +1,260 @@
+.modal {
+  margin: auto;
+  padding: 0;
+  border: none;
+  max-height: 90dvh;
+  max-width: none;
+  width: min(600px, 92vw);
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 20px 100px #0002;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.modal[open] {
+  animation: appear 0.18s ease-out;
+}
+.modal::backdrop {
+  background: #0008;
+  backdrop-filter: blur(4px);
+}
+.dialog-inner {
+  position: relative;
+  padding: 36px 38px;
+}
+.close-dialog {
+  position: absolute;
+  z-index: 1;
+  right: 18px;
+  top: 17px;
+  background: var(--soft);
+  width: 34px;
+  height: 34px;
+}
+.close-dialog:hover {
+  background: var(--hover);
+}
+.modal h2 {
+  font-size: 1.55rem;
+  letter-spacing: -0.04em;
+  line-height: 1.35;
+}
+.ratings .dialog-inner > p {
+  margin: 12px 0 22px;
+  color: var(--secondary);
+  line-height: 1.8;
+}
+.grade-rows > div {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.grade-rows > div:last-child {
+  padding-bottom: 0;
+}
+.grade-rows b {
+  font-size: 1.16rem;
+  font-weight: 720;
+  letter-spacing: -0.04em;
+}
+.grade-rows p {
+  font-size: 0.92rem;
+  color: var(--secondary);
+  line-height: 1.7;
+  margin-top: 4px;
+}
+.filter-dialog {
+  width: min(650px, 94vw);
+  overscroll-behavior: contain;
+}
+.filter-fields {
+  max-height: 54dvh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  margin: 22px -14px 18px 0;
+  padding: 0 14px 2px 0;
+}
+.filter-fields fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.filter-fields fieldset + fieldset {
+  margin-top: 23px;
+}
+.filter-fields legend {
+  padding: 0;
+  margin-bottom: 11px;
+  font-size: 0.94rem;
+  font-weight: 650;
+}
+.filter-set {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.filter-set button {
+  font-size: 0.87rem;
+  border-radius: 6px;
+  background: var(--soft);
+  padding: 7px 13px;
+  color: var(--secondary);
+}
+.filter-set button:hover:not([aria-pressed='true']) {
+  background: var(--hover);
+}
+.filter-buttons {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.primary:hover {
+  opacity: 0.82;
+}
+.modal.detail {
+  width: min(860px, 92vw);
+}
+.detail .dialog-inner {
+  padding: 42px;
+}
+.detail-layout {
+  display: grid;
+  grid-template-columns: 35% auto;
+  gap: 40px;
+}
+.detail .detail-art {
+  aspect-ratio: auto;
+  align-self: start;
+  background: none;
+}
+.detail-art .cover {
+  height: auto;
+  max-height: 57dvh;
+  object-fit: contain;
+}
+.detail-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.detail-meta {
+  font-size: 0.875rem;
+  color: var(--secondary);
+}
+.detail-meta span + span:before {
+  margin: 0 8px;
+}
+.detail-body h2 {
+  font-size: 1.9rem;
+  margin: 9px 0 5px;
+}
+.original {
+  font-size: 0.95rem;
+  letter-spacing: 0.005em;
+  color: var(--muted);
+}
+.creator {
+  font-weight: 500;
+  font-size: 0.93rem;
+  margin-top: 13px;
+  text-align: left;
+}
+.grade {
+  gap: 12px;
+  margin-top: 24px;
+  text-align: left;
+  font-size: 0.98rem;
+  font-weight: 650;
+}
+.grade small {
+  display: block;
+  font-size: 0.79rem;
+  font-weight: 450;
+  color: var(--muted);
+}
+.detail-review {
+  line-height: 1.9;
+  margin: 16px 0 0;
+  white-space: pre-line;
+}
+.save-full {
+  margin-top: 24px;
+}
+@media (max-width: 760px) {
+  .dialog-inner,
+  .detail .dialog-inner {
+    padding: 28px 22px;
+  }
+  .close-dialog {
+    right: 14px;
+    top: 14px;
+  }
+  .detail-layout {
+    display: block;
+  }
+  .detail .detail-art {
+    float: left;
+    width: 33%;
+    margin-right: 20px;
+    margin-bottom: 18px;
+  }
+  .detail-meta {
+    padding-right: 35px;
+  }
+  .detail-body h2 {
+    font-size: 1.35rem;
+  }
+  .detail-body {
+    font-size: 0.95rem;
+  }
+  .original,
+  .creator {
+    font-size: 0.8rem;
+  }
+  .grade {
+    margin-top: 14px;
+    gap: 9px;
+  }
+  .grade .score {
+    font-size: 1.37rem;
+  }
+  .detail-review {
+    padding-top: 6px;
+    clear: left;
+  }
+  .grade-rows > div {
+    grid-template-columns: 74px 1fr;
+    gap: 12px;
+  }
+  .grade-rows b {
+    font-size: 1rem;
+  }
+  .filter-set {
+    gap: 7px;
+  }
+  .filter-set button {
+    padding: 7px 10px;
+  }
+}
+.art-credit {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 12px 0 0;
+  line-height: 1.6;
+}
+.art-credit a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.work-site {
+  display: inline-block;
+  margin-left: 22px;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
