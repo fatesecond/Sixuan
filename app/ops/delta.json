@@ -1,0 +1,67 @@
+{
+  "source": "Sixuan · 1.2 §8.1",
+  "position": 55,
+  "legacy": {
+    "id": "b4e11ae9-830b-4f45-8900-e5e44866f3b3",
+    "title": "潜水员戴夫",
+    "originalTitle": "DAVE THE DIVER",
+    "category": "游戏",
+    "creator": "MINTROCKET",
+    "year": 2023,
+    "score": 95,
+    "review": "不错的模拟经营+水下探索",
+    "tags": [
+      "AVG",
+      "Windows",
+      "PC",
+      "iOS",
+      "NS",
+      "Android"
+    ],
+    "addedAt": "2026-12-26T16:25:57.052Z",
+    "featured": true,
+    "backdrop": "",
+    "website": "https://bgm.tv/subject/406727",
+    "infoSource": {
+      "source": "Bangumi",
+      "sourceUrl": "https://bgm.tv/subject/406727",
+      "license": "CC BY-SA 3.0（已有版权的作品除外）"
+    },
+    "cover": "/uploads/6bf53c2fef48f7ca7e88cfb59ba84fdbf2982f168e1b8d7ce6c407761555f842.jpg",
+    "coverArt": {
+      "source": "Steam",
+      "sourceUrl": "https://store.steampowered.com/app/1868140/",
+      "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1868140/library_600x900_2x.jpg",
+      "license": "图片版权归原权利人所有，使用前请确认授权。",
+      "storage": "confirmed",
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1,
+      "thumb": "/uploads/97045332abd8fe83cd15fa399051325b5348078224b9d1104ed8ee72fc810837.webp",
+      "hd": "/uploads/cb4fd2c238a6fd3d5d2a54ea37699a37883bfdc17ee1c9d7671b0d46ec21b963.webp"
+    }
+  },
+  "historical": [
+    {
+      "purpose": "cover",
+      "path": "/uploads/6bf53c2fef48f7ca7e88cfb59ba84fdbf2982f168e1b8d7ce6c407761555f842.jpg",
+      "sha256": "6bf53c2fef48f7ca7e88cfb59ba84fdbf2982f168e1b8d7ce6c407761555f842",
+      "bytes": 75304,
+      "status": "pending"
+    },
+    {
+      "purpose": "thumb",
+      "path": "/uploads/97045332abd8fe83cd15fa399051325b5348078224b9d1104ed8ee72fc810837.webp",
+      "sha256": "97045332abd8fe83cd15fa399051325b5348078224b9d1104ed8ee72fc810837",
+      "bytes": 19056,
+      "status": "pending"
+    },
+    {
+      "purpose": "hd",
+      "path": "/uploads/cb4fd2c238a6fd3d5d2a54ea37699a37883bfdc17ee1c9d7671b0d46ec21b963.webp",
+      "sha256": "cb4fd2c238a6fd3d5d2a54ea37699a37883bfdc17ee1c9d7671b0d46ec21b963",
+      "bytes": 36440,
+      "status": "pending"
+    }
+  ]
+}

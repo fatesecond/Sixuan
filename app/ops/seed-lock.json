@@ -1,0 +1,569 @@
+{
+  "format": "sixuan-cross-1.2",
+  "seedSHA256": "6841b7edca299c34bd3fbddf010b00e331f35f4bb991ce0154c8a0db72294748",
+  "deltaSHA256": "7f0b1cc269f2c459d1b59307f68ec8aab4f6f0875559c186be36eea9ed259622",
+  "records": [
+    {
+      "id": "dune-part-two",
+      "position": 54,
+      "sha256": "a4e9748b40ced3b1cd029effc3252eb537628f453d4cebf782518fe52ffe6299"
+    },
+    {
+      "id": "disco-elysium",
+      "position": 53,
+      "sha256": "553cd901c8d9afc1c9c37abf88a6412eb090e237819d1b5f82c2ba80b98d7ad7"
+    },
+    {
+      "id": "frieren",
+      "position": 52,
+      "sha256": "170883d7da7a5a7f5dad9cd6b9e56912273867a3373b701c3247e05a2d82809b"
+    },
+    {
+      "id": "one-hundred-years-of-solitude",
+      "position": 51,
+      "sha256": "25031c76d94276029b3bf1180d921e3a57a4a75e9891015a7fb187aa9b0502ec"
+    },
+    {
+      "id": "monster",
+      "position": 50,
+      "sha256": "baa2a3a98a82a873d25b4191553ca80d4ddf2579268f72eb2bdda04de64ede5d"
+    },
+    {
+      "id": "in-rainbows",
+      "position": 49,
+      "sha256": "ab690c5971357e4d63e5dbf1d17d5ea0d1790adaa7041806cd895cf3ddbc71df"
+    },
+    {
+      "id": "blade-runner-2049",
+      "position": 48,
+      "sha256": "2354c59d0377448d6e4b1a98c8f16b45749b29b10ba5fed12d3dd63672e1e092"
+    },
+    {
+      "id": "interstellar",
+      "position": 47,
+      "sha256": "31eba9c12a0e8be9cc891dfd4e0f6b8f37271a5fd080bc373532f4ea5b10962d"
+    },
+    {
+      "id": "in-the-mood-for-love",
+      "position": 46,
+      "sha256": "5b0161bf559c436dccd6ee53903365d2c442fcfa787fe1fb15f124f1895796a7"
+    },
+    {
+      "id": "breath-of-the-wild",
+      "position": 45,
+      "sha256": "ac9b70e779902e8bfba1b92931ba181064056292122a27e61e163ca0e2350db4"
+    },
+    {
+      "id": "slam-dunk",
+      "position": 44,
+      "sha256": "97026213334647050d0ceae13540ead4c06766031a747e673c2289ada34b0801"
+    },
+    {
+      "id": "severance",
+      "position": 43,
+      "sha256": "97cabe3ba6b2841d24bcc75ffc0831a9442777210604fc0d1909bdf0ce7770d8"
+    },
+    {
+      "id": "outer-wilds",
+      "position": 42,
+      "sha256": "b92064615edc4c5d33e04d7c56254437417f4c54a77c83f356b12d4b43798899"
+    },
+    {
+      "id": "look-back",
+      "position": 41,
+      "sha256": "65d435ce208bb18ff5bbfa36d3ba3102cd00d238dfb037f36e6596f978f94091"
+    },
+    {
+      "id": "aftersun",
+      "position": 40,
+      "sha256": "bdd65aee949c537929471af78a5ca097805ea7ce785fd02e0f3e66bea736a9b9"
+    },
+    {
+      "id": "fable",
+      "position": 39,
+      "sha256": "11bcd79de8cabf6b85638e2049f45e2b988e532f3a414474679a8f45c2de20df"
+    },
+    {
+      "id": "cowboy-bebop",
+      "position": 38,
+      "sha256": "a52218928f623eb55b2b099653bd66b289608ed7125ebcbcbf6fdc0d635f7789"
+    },
+    {
+      "id": "three-body-problem",
+      "position": 37,
+      "sha256": "cf8cadc469ebf84ab92a8fc462a39ad873f34cf2ccfa07f9d792ffd8f3683a15"
+    },
+    {
+      "id": "shogun",
+      "position": 36,
+      "sha256": "ccd3424ed1273ef951b94476dfdf89f41eea94d1b13b0ee0e9ab15898d607798"
+    },
+    {
+      "id": "silksong",
+      "position": 35,
+      "sha256": "8aa448c97a628e5066cd2d6ccc08a5cda6eac3ea421d8da8cb11e83a9c6cd928"
+    },
+    {
+      "id": "kafka-on-the-shore",
+      "position": 34,
+      "sha256": "87f9c93fb6f232303743d55f460f03d6779af2e64d291104e6fef18baf71fd69"
+    },
+    {
+      "id": "ping-pong",
+      "position": 33,
+      "sha256": "d66722543c7a150fcb213b70132e620f5ce1ad4a84271091a4a8d3a034db2de4"
+    },
+    {
+      "id": "all-we-imagine-as-light",
+      "position": 32,
+      "sha256": "f450da2fb481dfe8c8cd0aff25f0c4c1dd12db954f13d934478eec60090902cc"
+    },
+    {
+      "id": "kind-of-blue",
+      "position": 31,
+      "sha256": "8243d0753df51a99ae31d8a75ed8d9a1c488925d8915173a5955881a5e6111b4"
+    },
+    {
+      "id": "balatro",
+      "position": 30,
+      "sha256": "976c070cf1b9a3c9debfef54fc97822f3ef2dc7215913a7c9d8c17f60fe27b45"
+    },
+    {
+      "id": "flow",
+      "position": 29,
+      "sha256": "56cd347e984a593b934d28f52bb63215f1ad7b3612b63a1bced98978df8e6846"
+    },
+    {
+      "id": "better-call-saul",
+      "position": 28,
+      "sha256": "e5035bf7b0e360fadc593fde094e8ee5283ffbad3310a07561eab97fbc45d5bc"
+    },
+    {
+      "id": "portrait-of-a-lady-on-fire",
+      "position": 27,
+      "sha256": "2543b02ed47b185bf807550459ebd9f97bf1015d2e0782d557089f4f44a8c16c"
+    },
+    {
+      "id": "pluto",
+      "position": 26,
+      "sha256": "f7ab3c84d182338a8dbcba7f7c3d7d0b647e0a6f31f1864999bfbfc56f155539"
+    },
+    {
+      "id": "to-live",
+      "position": 25,
+      "sha256": "1db8b1f42cfd204978beff937cf0b3f530a7e2ec12a19fa9216f8f9d2295afa1"
+    },
+    {
+      "id": "spirited-away",
+      "position": 24,
+      "sha256": "b979e4f7b22665b58c9d5b5e58bd436f5d5b4b0439e8670399bac3df775486eb"
+    },
+    {
+      "id": "blonde",
+      "position": 23,
+      "sha256": "51a0f8b532708a7be05ff4688c80aab2825409637e67bb2a416f228259fb6994"
+    },
+    {
+      "id": "black-myth-wukong",
+      "position": 22,
+      "sha256": "54ebb311063536fe78c19e1258d8fd98e67d80380207d3223cd66ec9aa417745"
+    },
+    {
+      "id": "fleabag",
+      "position": 21,
+      "sha256": "f0ef17fd129ee901f7e4143ea3fc4cea2cdd01b3d79672e027606736fa599daf"
+    },
+    {
+      "id": "akira",
+      "position": 20,
+      "sha256": "1fb933231ff3c33f82f1fcddd8d83d57bd80efe03b4babd61c03a5eb95b85fe6"
+    },
+    {
+      "id": "return-of-the-obra-dinn",
+      "position": 19,
+      "sha256": "9d31b44eb18edf5846b7fa370a8da489d85647be136f4c8de9be6b1e8dddb3d3"
+    },
+    {
+      "id": "sentimental-value",
+      "position": 18,
+      "sha256": "d125078b6c5002d2bde36d8594a3cd635910724647f8e8c4992e9887bdc2163a"
+    },
+    {
+      "id": "chainsaw-man",
+      "position": 17,
+      "sha256": "e81766e76d2c3956669257363c56ccab3518003fef0a9c565a63151c24edee03"
+    },
+    {
+      "id": "blue",
+      "position": 16,
+      "sha256": "2e7b5398164a0ef7d7f790bfdb30d6a7aaa523e7c84a7882aa8558395cb97049"
+    },
+    {
+      "id": "the-bear",
+      "position": 15,
+      "sha256": "8d2f8a34b5703dc2bddbc5cd38644e227b3a02cf8b0fb7fe209fc23135ef0cec"
+    },
+    {
+      "id": "nineteen-eighty-four",
+      "position": 14,
+      "sha256": "cd733a70f84bff7942c069de40b483b9a315cbdfedc0d6a0cac6574acc09bac4"
+    },
+    {
+      "id": "mushishi",
+      "position": 13,
+      "sha256": "baa0f9b37b8264ca71b91335e02a14c1e997a07a587fe5e73e6f4bbba20733ec"
+    },
+    {
+      "id": "elden-ring",
+      "position": 12,
+      "sha256": "d85a2085825f6a18c623589dccc76b3a4d28f50e72f7bd39a3d5eba49b71e682"
+    },
+    {
+      "id": "discovery",
+      "position": 11,
+      "sha256": "37e751ab176b73a34ca7ff27efa01594100ca2fb493fd3ade92d4cd158c0d815"
+    },
+    {
+      "id": "vagabond",
+      "position": 10,
+      "sha256": "493fbedb778e45d00cf671199103b7b5ee9e0dd3a33e2ac8a9ada243e5c4fc40"
+    },
+    {
+      "id": "adolescence",
+      "position": 9,
+      "sha256": "7559f02f2ec05ee52701c268dbe83d3fe46aeb8865de579c68a4cf1aa3df7161"
+    },
+    {
+      "id": "perfect-blue",
+      "position": 8,
+      "sha256": "f7f1ef66f4f9d29c37d0ea7a4ea6890fca8994a462253c60592dd0a44804024b"
+    },
+    {
+      "id": "dune",
+      "position": 7,
+      "sha256": "6d87017d5203ef09dbc86b44bab160de417b19cf6fe318a5c0ada26248b7de27"
+    },
+    {
+      "id": "expedition-33",
+      "position": 6,
+      "sha256": "15a048ad6a4a4b579ee70d1eaf7deb3dcf0cf938d370f4dd240bcd5a690a2433"
+    },
+    {
+      "id": "perfect-days",
+      "position": 5,
+      "sha256": "9d7050d86bce2de36ced96010809b05c51faa39aaf782481340712c653a5aff3"
+    },
+    {
+      "id": "lux",
+      "position": 4,
+      "sha256": "767233a7eeb4d9e3f0f13286a91b4de04a7d6025d48d55f344e9877c85c3406a"
+    },
+    {
+      "id": "chernobyl",
+      "position": 3,
+      "sha256": "377ba58dc48b145857cb853872b94b8f2763809b72938e1f7ce36af3444c2fe4"
+    },
+    {
+      "id": "hollow-knight",
+      "position": 2,
+      "sha256": "c943b904e842bcb2bf417a82a42d0e895e14b1f9865c5f267f99b385e8fe0787"
+    },
+    {
+      "id": "chainsaw-man-reze",
+      "position": 1,
+      "sha256": "deaf984917395f84497391ba723a5a1f2f6173cb4571a1f7a5e4a7171b468956"
+    }
+  ],
+  "images": [
+    {
+      "path": "/covers/dune-part-two.jpg",
+      "bytes": 71669,
+      "sha256": "8c50a0147bb5e37e4ee45783a59f16fc79b61658b102b81007aa5cb52044acf4"
+    },
+    {
+      "path": "/covers/disco-elysium.jpg",
+      "bytes": 244347,
+      "sha256": "71041ce81990bee43c0cddf18988adbfe19d576c4c886b92e334b1aac5b6cb35"
+    },
+    {
+      "path": "/covers/frieren.webp",
+      "bytes": 76712,
+      "sha256": "539565b851e7c7f3e5b64acd445fe5f00ad7cf8e1c71e72d21194c090e0cab9e"
+    },
+    {
+      "path": "/covers/one-hundred-years-of-solitude.jpg",
+      "bytes": 447150,
+      "sha256": "db593679da0de12447582f4bea534f8fec2136b0bcab67f0cde1d20ca671280f"
+    },
+    {
+      "path": "/covers/monster.webp",
+      "bytes": 50220,
+      "sha256": "7681d97a5c02486e2accba837495261cb5a2410e30a39cb5b57e92e7b4470c40"
+    },
+    {
+      "path": "/covers/in-rainbows.jpg",
+      "bytes": 180942,
+      "sha256": "3748c1db120faa36a842839cccf33fe08a469ff65c46e94d138c7851c94c9b55"
+    },
+    {
+      "path": "/covers/blade-runner-2049.jpg",
+      "bytes": 86521,
+      "sha256": "3fd88fb520e0662cf9e1090c0a13b6d0f2d5ef31a3aae7859f074020125c8b5d"
+    },
+    {
+      "path": "/backdrops/blade-runner-2049.webp",
+      "bytes": 404624,
+      "sha256": "8e6cea79c7b97fcc8fbcb4658e6ddb4d35dea41c148cce44299024623af0923f"
+    },
+    {
+      "path": "/covers/interstellar.jpg",
+      "bytes": 105718,
+      "sha256": "a62ad121c07d39cbfd78db48fbec00b9ea61254db872da6c9d40cf0f4619f255"
+    },
+    {
+      "path": "/backdrops/interstellar.webp",
+      "bytes": 250510,
+      "sha256": "5e43b6b87b14e5fb3da10b54bd332cf9853003cc10a50f7b5f67d56a940b4ea7"
+    },
+    {
+      "path": "/covers/in-the-mood-for-love.jpg",
+      "bytes": 92973,
+      "sha256": "bb349a4d3276533a88ac942821849415ca24cceeb6ac051877a01e63670f183f"
+    },
+    {
+      "path": "/backdrops/in-the-mood-for-love.webp",
+      "bytes": 205462,
+      "sha256": "6a6485c15288d7ef03a6b5ceb6edf71e35f1519e1a51b14dc1cd0290089e83e9"
+    },
+    {
+      "path": "/covers/breath-of-the-wild.jpg",
+      "bytes": 73096,
+      "sha256": "3b28c3bbfdf8fdba46903c069ff2c2e2a73e5607fc25e35180599b1c89f0bf54"
+    },
+    {
+      "path": "/backdrops/breath-of-the-wild.webp",
+      "bytes": 329212,
+      "sha256": "6ae9664b7da95d15cecd2830a5eec6ef627f879f39aec4f85bd7173147049c3d"
+    },
+    {
+      "path": "/covers/slam-dunk.jpg",
+      "bytes": 31233,
+      "sha256": "2a01cbe3d41044c2dadbcc579701d958d4826856872584e85406818c8427d39d"
+    },
+    {
+      "path": "/covers/severance.webp",
+      "bytes": 27030,
+      "sha256": "57656abffa52727af67e7bfe87213e0e41d39e5252d01b3f6c3867e7d5d2c84f"
+    },
+    {
+      "path": "/covers/outer-wilds.jpg",
+      "bytes": 148021,
+      "sha256": "766a0eb0a7bda3e977101003248006ec263a51b4c2253b0d0fe4d86862ae8af1"
+    },
+    {
+      "path": "/covers/look-back.jpg",
+      "bytes": 25075,
+      "sha256": "02d5c3cdd299f09c60c290f1f9d85b8d14264f6687f0ea41e1d1f32a13d1eab5"
+    },
+    {
+      "path": "/covers/aftersun.webp",
+      "bytes": 43600,
+      "sha256": "2fe8d05d3f8a2688dca8190bb0a32bc4dbbc456f826eafe64a7309c61f9b5506"
+    },
+    {
+      "path": "/covers/fable.jpg",
+      "bytes": 96961,
+      "sha256": "b277c21cb57f08e3b30877505647c8ed1dca0a9db349e6626b961dd5e7852191"
+    },
+    {
+      "path": "/covers/cowboy-bebop.jpg",
+      "bytes": 117703,
+      "sha256": "58a9fbc3b7dee4b803bb582adba6072dd8375ba026cebf0b626c99abc7face41"
+    },
+    {
+      "path": "/covers/three-body-problem.jpg",
+      "bytes": 55822,
+      "sha256": "24a1e943ef604ec80d028709657bc38eac2c6edb307bd1a8b7c7902c263f6020"
+    },
+    {
+      "path": "/covers/shogun.jpg",
+      "bytes": 79123,
+      "sha256": "b0c22fc358e60452f07d0cc6f416601d75a3413a84d7843df196e839987d8866"
+    },
+    {
+      "path": "/covers/silksong.jpg",
+      "bytes": 151310,
+      "sha256": "caf7776cd447d39a4e71cbee28c9cdc5818f8f555e7af1cf0e9ec6466fcd0588"
+    },
+    {
+      "path": "/covers/kafka-on-the-shore.jpg",
+      "bytes": 233617,
+      "sha256": "ceb2b713ef5c75c3c39f8c3bbda84137697deab4c254257d41366ae7de620359"
+    },
+    {
+      "path": "/covers/ping-pong.jpg",
+      "bytes": 51845,
+      "sha256": "980563bafdf2835332e2e0bef97dde8829ab1f6f3a6d83ab6c09db09f864391b"
+    },
+    {
+      "path": "/covers/all-we-imagine-as-light.jpg",
+      "bytes": 89214,
+      "sha256": "a79c3ace748199b638c01de00b004f359464b48bb0c613c0bd0cb9be74bfc162"
+    },
+    {
+      "path": "/covers/kind-of-blue.jpg",
+      "bytes": 61116,
+      "sha256": "33ca8519c728efc3d390f9800564095d0822a82052e84e9771a5eb6e2fbba389"
+    },
+    {
+      "path": "/covers/balatro.jpg",
+      "bytes": 208997,
+      "sha256": "619891a631121cc5aeb1be2b09ab3323efee556df5492d1d9af4a5557e7d3553"
+    },
+    {
+      "path": "/covers/flow.jpg",
+      "bytes": 77073,
+      "sha256": "a615d94d8a860ab5fbaf66b1f8937622ef8ca04b07fcdee91cf15d2519a0c0a2"
+    },
+    {
+      "path": "/covers/better-call-saul.jpg",
+      "bytes": 40792,
+      "sha256": "b416b3f55558800a2e7b410a8fda617b93acb054ec815c57e0ce4a30a65339e6"
+    },
+    {
+      "path": "/covers/portrait-of-a-lady-on-fire.jpg",
+      "bytes": 55019,
+      "sha256": "f38fb7ee37fdbb326da8f3c12e3dea2760daf584b3368f984baa74064289d521"
+    },
+    {
+      "path": "/covers/pluto.jpg",
+      "bytes": 38418,
+      "sha256": "5620ead0fff5fb5c054f923eec859a601f0cfc8c54831b04bd2bde11f2d096da"
+    },
+    {
+      "path": "/covers/to-live.jpg",
+      "bytes": 11569,
+      "sha256": "d703f3a2f9d0cb8cb5f2f4511a0762d65e3091d05735b0864855db5051a93762"
+    },
+    {
+      "path": "/covers/spirited-away.webp",
+      "bytes": 44522,
+      "sha256": "f1c52809ff1c36e8b01af155ac4997fe2b892b33ac6bb54b8e1484131247d773"
+    },
+    {
+      "path": "/covers/blonde.jpg",
+      "bytes": 75081,
+      "sha256": "1a10e553212c3e6463e11c69d2863af1705381d3d4f498d1f1c75a66977b0954"
+    },
+    {
+      "path": "/covers/black-myth-wukong.jpg",
+      "bytes": 174700,
+      "sha256": "2595cf270eaeb2754851b6bcf859dc06992a782111cacaa5d394e2e32af24c7b"
+    },
+    {
+      "path": "/covers/fleabag.jpg",
+      "bytes": 113962,
+      "sha256": "24a506803bc8fe2a038c77ec068b5ac5a8dbb6a4f883c72b39f630ef024580f5"
+    },
+    {
+      "path": "/covers/akira.webp",
+      "bytes": 51296,
+      "sha256": "c9666313ba510f1775018361a44d99cc0933d2ec630253f1df1e3c63b20f5ec3"
+    },
+    {
+      "path": "/covers/return-of-the-obra-dinn.jpg",
+      "bytes": 160397,
+      "sha256": "b40483732e034f4c8b61e11b3c461bf63b5b6bed8934e46a4b30c1869e7a5ac6"
+    },
+    {
+      "path": "/covers/sentimental-value.jpg",
+      "bytes": 118463,
+      "sha256": "73964f4c1fb7f858bd67b833b3eecf141ff1b9ec71b24a3f0349b40018149fd3"
+    },
+    {
+      "path": "/covers/chainsaw-man.jpg",
+      "bytes": 38927,
+      "sha256": "75fb140ee033c50fd924a5754a7c749794f2aa064b54d57d43fe1095e6ecb73f"
+    },
+    {
+      "path": "/covers/blue.jpg",
+      "bytes": 62392,
+      "sha256": "2d1e50151794b03f214b67c31c258da95c0ebacf69ae98d5e3a24e9d4d7f3b02"
+    },
+    {
+      "path": "/covers/the-bear.jpg",
+      "bytes": 98637,
+      "sha256": "03ebd762b9414c322378e04a56f03d23e19f43aa0051976043560759f0a3461d"
+    },
+    {
+      "path": "/covers/nineteen-eighty-four.jpg",
+      "bytes": 134545,
+      "sha256": "a63c71338521d1e8008fafa351b9901ba3eefb58cd6a2774915ac49768e044e1"
+    },
+    {
+      "path": "/covers/mushishi.webp",
+      "bytes": 110538,
+      "sha256": "f5aee6badaf2809bb255ee98db20b8a29c5084c988c762ca9092517b3f837d60"
+    },
+    {
+      "path": "/covers/elden-ring.jpg",
+      "bytes": 175061,
+      "sha256": "972acf771c64d094a6c5da3fcee9cfb18c7699bff2cc16adbdb0f0736836865c"
+    },
+    {
+      "path": "/covers/discovery.jpg",
+      "bytes": 61113,
+      "sha256": "ecb501f00887a97c97a8a954fdac7b60c54a3bd5f7198a876e607ff175edef78"
+    },
+    {
+      "path": "/covers/vagabond.jpg",
+      "bytes": 53966,
+      "sha256": "45e7e567e8aad26747cb3b3348e729f998be945f5f2d67fec99d06490b7697c1"
+    },
+    {
+      "path": "/covers/adolescence.webp",
+      "bytes": 16530,
+      "sha256": "51bda25dc96dc554795d58dff546e4cec65c77846b73f74f2880631b87f0cf12"
+    },
+    {
+      "path": "/covers/perfect-blue.webp",
+      "bytes": 50196,
+      "sha256": "c700a4d6e1a91053b90da5cd81a1a78a59c6b9243e91f865bc7ac1e9bea2b919"
+    },
+    {
+      "path": "/covers/dune.jpg",
+      "bytes": 541846,
+      "sha256": "d402858b8f06f89c81c0922e8bd2e35a22f4262800e7ac25c152952d707a946e"
+    },
+    {
+      "path": "/covers/expedition-33.jpg",
+      "bytes": 160747,
+      "sha256": "b0abb7703238a2cd7b70601ba5e94a6f7ac2be5cc2e9ced1dc0946502a458577"
+    },
+    {
+      "path": "/covers/perfect-days.jpg",
+      "bytes": 97314,
+      "sha256": "fbf37554dac9db62e8e350269d03428a72b6cf74567ee2a820fe00bd8af76982"
+    },
+    {
+      "path": "/covers/lux.jpg",
+      "bytes": 51213,
+      "sha256": "04210b255fae76e63b12019f608f1ea9be09211fe8ae826c1f669fa1b94c9691"
+    },
+    {
+      "path": "/covers/chernobyl.webp",
+      "bytes": 26376,
+      "sha256": "aee7e4c80217b9dbf9e45f8e3abb7a8d83d4c109a456c5324b200172ead6a51a"
+    },
+    {
+      "path": "/covers/hollow-knight.jpg",
+      "bytes": 132929,
+      "sha256": "d0042eff965155da14fbf222b908ae2cdce28dcc6f14c96ae0a0cf8b918e53cf"
+    },
+    {
+      "path": "/covers/chainsaw-man-reze.jpg",
+      "bytes": 92904,
+      "sha256": "d695c40eddc74ce775eba79c6cbfc6271a7ba5b125422201daeeafada2248c61"
+    }
+  ]
+}

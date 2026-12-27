@@ -1,0 +1,11 @@
+/CrossData/
+.workbuddy/
+node_modules/
+.env
+.env.*
+!.env.example
+*.sqlite*
+local-secret
+*.log
+*.pem
+*.key
