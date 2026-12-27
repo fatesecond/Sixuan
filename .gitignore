@@ -1,4 +1,7 @@
 /CrossData/
+/ServerData/
+/app/.local/
+/app/.remote/
 .workbuddy/
 node_modules/
 .env

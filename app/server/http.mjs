@@ -69,7 +69,7 @@ export function buildHttp(options = {}, routing = () => false) {
       const url = new URL(req.url, config.origin),
         path = url.pathname,
         method = req.method
-      check(url.origin === config.origin && req.headers.host === url.host, '本机访问地址不匹配', 403)
+      check(url.origin === config.origin && req.headers.host === url.host, '访问地址不匹配', 403)
       if (!['GET', 'HEAD'].includes(method)) {
         check(
           req.headers['sec-fetch-site'] !== 'cross-site' &&
@@ -138,7 +138,7 @@ export function buildHttp(options = {}, routing = () => false) {
     }
   })
   server.on('listening', () => {
-    config.origin = 'http://127.0.0.1:' + server.address().port
+    if (config.local) config.origin = 'http://' + (config.host === '::1' ? '[::1]' : config.host) + ':' + server.address().port
   })
   server.once('close', () => db.close())
   return { server, db, config }

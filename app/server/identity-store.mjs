@@ -142,7 +142,7 @@ export function endAccess(db, id) {
 // No HTTP endpoint reads this directory. Only a local operator can inspect a
 // simulated message. URL fragments do not reach the server access log.
 function mail(config, user, subject, path = '', token = '', expiresAt = null) {
-  if (!config.local) throw new Error('本地模拟信箱仅限隔离开发环境使用')
+  if (!config.local && config.mailMode !== 'file') throw new Error('未配置邮件交付方式')
   mkdirSync(config.mailDir, { recursive: true, mode: 0o700 })
   const record = {
     to: user.email,
@@ -183,7 +183,7 @@ export function issue(db, config, user, purpose, requestId = null) {
 // Local CLI only. Once the two-person roster is sealed, only an outstanding
 // invitation on that exact roster can be reissued. Active factors never change.
 export function inviteAdmins(db, config, emails, reissue = false) {
-  if (!config.local) throw new Error('仅支持本地隔离环境')
+  // This function is invoked by the local CLI only, never an HTTP route.
   const roster = emails.map(emailOf)
   if (roster.length !== 2 || !roster.every(Boolean) || new Set(roster).size !== 2) {
     throw new Error('需指定两位不同的管理员邮箱')
