@@ -126,6 +126,7 @@ const eventNames: Record<string, string> = {
   enable: '恢复账号',
   reset: '重置密码',
   revoke: '撤销会话',
+  'account.verify': '人工激活账号',
   verify: '完成验证',
 }
 export function eventName(action: string) {

@@ -226,3 +226,31 @@ test('账号权限变更须独立复核、受益人绑定 MFA 后才生效，降
   await a.send('account/admin/status', { ...request, action: 'enable' })
   assert.equal((await c.send('login', { email: reader, password: c.pass })).user.role, 'user')
 })
+
+test('账号管理员可直接激活待验证的普通用户，同时作废旧验证链接，不可用于管理员账号', async (t) => {
+  const { db, config, activate, browser, mail } = fixture(t)
+  inviteAdmins(db, config, managers)
+  const a = await activate(managers[0])
+  const pendingAdmin = db.prepare('SELECT id FROM users WHERE email=?').get(managers[1])
+  await assert.rejects(
+    a.send('account/admin/status', { targetId: pendingAdmin.id, action: 'verify', reason: '越权测试' }),
+    { status: 403 },
+  )
+  const pass = password()
+  const newcomer = browser()
+  await newcomer.send('account/register', { email: reader, password: pass, ...agree })
+  const token = mail(reader, 'verify')
+  const row = db.prepare('SELECT id FROM users WHERE email=?').get(reader)
+  await assert.rejects(newcomer.send('login', { email: reader, password: pass }), { code: 'UNVERIFIED' })
+  await a.send('account/admin/status', { targetId: row.id, action: 'verify', reason: '人工核验通过' })
+  await assert.rejects(
+    a.send('account/admin/status', { targetId: row.id, action: 'verify', reason: '重复激活' }),
+    { status: 409 },
+  )
+  await assert.rejects(newcomer.send('account/verify', { token }), { status: 400 })
+  const updated = db.prepare('SELECT status, verified_at FROM users WHERE id=?').get(row.id)
+  assert.equal(updated.status, 'active')
+  assert.ok(updated.verified_at)
+  const loggedIn = await newcomer.send('login', { email: reader, password: pass })
+  assert.equal(loggedIn.user.role, 'user')
+})

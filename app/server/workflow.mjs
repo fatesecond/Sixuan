@@ -10,6 +10,8 @@ import {
   readyFiles,
 } from './media.mjs'
 import { invalidate, fold } from './catalog.mjs'
+import { discover, gallery } from './discovery.mjs'
+import { remoteImage } from './remote-image.mjs'
 
 const norm = (value) => value.normalize('NFKC').trim().replace(/\s+/g, ' ')
 const num = (value, min, max, label, blank = true) => {
@@ -558,11 +560,25 @@ function adminList(ctx) {
     page,
     limit,
     categories: [...categories].sort((a, b) => a.localeCompare(b, 'zh-CN')),
-    discovery: false,
+    discovery: true,
   })
 }
 export async function adminRoutes(ctx) {
   const { db, path, method, body, user, send } = ctx
+  if (method === 'POST' && ['/api/discover', '/api/gallery', '/api/cover-preview'].includes(path)) {
+    need(ctx, 'edit')
+    const controller = new AbortController()
+    ctx.res.once('close', () => controller.abort())
+    if (path === '/api/cover-preview') {
+      const { bytes, type } = await remoteImage(body?.url, controller.signal)
+      return ctx.raw(200, type, bytes)
+    }
+    const result =
+      path === '/api/discover'
+        ? await discover(body, controller.signal)
+        : await gallery(body, controller.signal)
+    return send(result)
+  }
   if (!path.startsWith('/api/admin/')) return false
   if (path === '/api/admin/audit' && method === 'GET') {
     need(ctx, 'audit')

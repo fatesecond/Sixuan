@@ -197,9 +197,18 @@ export function handleAccounts(ctx) {
     if (path === '/api/account/admin/propose') return propose(ctx, target, reason)
     if (path !== '/api/account/admin/status') ctx.fail(404, '无此操作')
     if (target.role !== 'user') ctx.fail(403, '不能直接变更管理员状态')
-    if (!['active', 'disabled'].includes(target.status)) ctx.fail(409, '该账号尚未验证')
     const action = body.action
-    if (!['enable', 'disable', 'revoke'].includes(action)) ctx.fail(400, '请选择账号操作')
+    if (!['enable', 'disable', 'revoke', 'verify'].includes(action)) ctx.fail(400, '请选择账号操作')
+    if (action === 'verify') {
+      if (target.status !== 'pending') ctx.fail(409, '该账号不处于待验证状态')
+      db.prepare(
+        "UPDATE users SET status='active',verified_at=COALESCE(verified_at,?),revision=revision+1 WHERE id=?",
+      ).run(Date.now(), target.id)
+      endAccess(db, target.id)
+      ctx.audit('account.verify', target.id, { status: target.status }, { status: 'active' }, reason)
+      return { ok: true }
+    }
+    if (!['active', 'disabled'].includes(target.status)) ctx.fail(409, '该账号尚未验证')
     const status = action === 'enable' ? 'active' : action === 'disable' ? 'disabled' : target.status
     db.prepare('UPDATE users SET status=?,revision=revision+1 WHERE id=?').run(status, target.id)
     endAccess(db, target.id)

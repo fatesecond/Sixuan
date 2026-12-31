@@ -1,3 +1,4 @@
+import { apiResponse } from './api'
 import type { Crop } from './catalog'
 import type { Artwork } from './discovery'
 import { assessImage, nearDuplicate } from './quality'
@@ -74,10 +75,9 @@ export async function getPicture(src: string, provider: boolean, signal: AbortSi
     ].includes(new URL(url).hostname)
   const response =
     (provider || trusted) && !direct
-      ? await fetch('/api/cover-preview', {
+      ? await apiResponse('/api/cover-preview', {
           ...opts,
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ url }),
         })
       : await fetch(url, { ...opts, credentials: 'omit', mode: 'cors' })

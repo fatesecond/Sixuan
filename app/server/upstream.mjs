@@ -53,7 +53,19 @@ async function fetchJSON(url, init, signal) {
   const headers = new Headers(init.headers)
   headers.set('User-Agent', agent)
   headers.set('Accept', 'application/json')
-  const res = await fetch(url, { ...init, headers, signal, redirect: 'manual', credentials: 'omit' })
+  let res
+  try {
+    res = await fetch(url, {
+      ...init,
+      headers,
+      signal,
+      redirect: 'manual',
+      credentials: 'omit',
+    })
+  } catch (error) {
+    console.error('上游检索网络错误', host, error?.code || error?.name || 'unknown')
+    throw bad()
+  }
   if (!res.ok) {
     await res.body?.cancel()
     if ([429, 503].includes(res.status)) {

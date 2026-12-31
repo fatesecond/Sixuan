@@ -1,7 +1,9 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { ArrowLeft, Check, ChevronRight, Eye, FilePenLine, RotateCw } from 'lucide-react'
 import { media } from './catalog'
+import type { Match } from './discovery'
 import { MediaInputs, RightsSummary, type MediaList } from './AdminMedia'
+import { TitleSearch } from './TitleSearch'
 import {
   actions,
   Badge,
@@ -185,6 +187,7 @@ export function Editor({
   const initial = { ...blank, ...entry?.version.data }
   const [data, set] = useState(initial)
   const [tags, setTags] = useState(initial.tags.join('、'))
+  const [match, setMatch] = useState<Match>()
   const draft = { ...data, tags: tagsOf(tags) }
   const [preview, show] = useState(false)
   const [uploading, block] = useState(false)
@@ -196,6 +199,20 @@ export function Editor({
   const dirty =
     JSON.stringify(initial) !== JSON.stringify(draft) || tags !== initial.tags.join('、') || uploading
   const edit = (patch: Partial<Draft>) => set((d) => ({ ...d, ...patch }))
+  function applyMatch(item: Match) {
+    setMatch(item)
+    const note = [item.source, item.license].filter(Boolean).join(' · ')
+    set((d) => ({
+      ...d,
+      title: item.title || d.title,
+      originalTitle: item.originalTitle || d.originalTitle,
+      creator: item.creator || d.creator,
+      year: item.year ?? d.year,
+      sourceUrl: item.sourceUrl || d.sourceUrl,
+      sourceNote: note || d.sourceNote,
+    }))
+    if (item.tags.length && !tags.trim()) setTags(item.tags.join('、'))
+  }
   const bind = (
     name:
       | 'title'
@@ -299,10 +316,14 @@ export function Editor({
       <fieldset className="am-layout" disabled={pending || uploading}>
         <section className="am-stack">
           <h2>作品资料</h2>
-          <label>
-            作品名称
-            <input required maxLength={160} {...bind('title')} />
-          </label>
+          <TitleSearch
+            title={data.title}
+            category={data.category}
+            initialCategory={initial.category}
+            onText={(value) => edit({ title: value })}
+            onPick={applyMatch}
+            onBest={(item) => setMatch((current) => current ?? item)}
+          />
           <label>
             原名
             <input maxLength={240} {...bind('originalTitle')} />
@@ -404,7 +425,7 @@ export function Editor({
         </section>
         <aside className="am-stack">
           <h2>展示图片</h2>
-          <MediaInputs draft={draft} change={edit} block={block} />
+          <MediaInputs draft={draft} match={match} change={edit} block={block} />
           <h2 className="am-section">首页精选</h2>
           <label className="am-check">
             <input

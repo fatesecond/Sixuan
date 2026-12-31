@@ -409,12 +409,13 @@ const operation = {
   disable: '停用账号',
   enable: '启用账号',
   revoke: '撤销会话',
+  verify: '激活账号',
   propose: '申请权限变更',
   approve: '批准申请',
   reject: '退回申请',
 }
 type Action =
-  | { name: 'disable' | 'enable' | 'revoke' | 'propose'; person: Person }
+  | { name: 'disable' | 'enable' | 'revoke' | 'verify' | 'propose'; person: Person }
   | { name: 'approve' | 'reject'; grant: Grant }
 const states = { active: '正常', disabled: '已停用', pending: '待验证', invited: '待绑定' }
 
@@ -466,7 +467,11 @@ function Confirmation({
         onSaved('已提交给另一位账号管理员复核')
       } else {
         await post('account/admin/status', { targetId: action.person.id, action: action.name, reason })
-        onSaved('账号状态已更新，旧会话已撤销')
+        onSaved(
+          action.name === 'verify'
+            ? '账号已激活，用户现在可以直接登录'
+            : '账号状态已更新，旧会话已撤销',
+        )
       }
     } catch (e) {
       if ((e as ApiError).code === 'REAUTH') navigate('/account/reauth?next=/account/accounts')
@@ -655,6 +660,11 @@ function PeopleAdmin({ session, navigate }: Props) {
               </div>
               {person.id !== me.id && (
                 <div className="ac-actions">
+                  {person.role === 'user' && person.status === 'pending' && (
+                    <button className="ac-btn ac-solid" onClick={() => setAction({ name: 'verify', person })}>
+                      激活账号
+                    </button>
+                  )}
                   {person.status === 'active' && (
                     <button className="ac-btn" onClick={() => setAction({ name: 'propose', person })}>
                       变更权限

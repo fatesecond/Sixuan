@@ -6,7 +6,7 @@ export type ApiError = Error & { status: number; code?: string; requestId?: stri
 let csrf: string | undefined
 
 /** All site requests use same-origin endpoints. Never forward session headers to external URLs. */
-export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
+export async function apiResponse(path: string, init: RequestInit = {}): Promise<Response> {
   const url = new URL(path, location.origin)
   if (url.origin !== location.origin || !url.pathname.startsWith('/api/')) throw new Error('接口地址无效')
   const headers = new Headers(init.headers)
@@ -16,13 +16,17 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
     if (csrf === undefined) await session()
     if (csrf) headers.set('X-CSRF-Token', csrf)
   }
-  const response = await fetch(url, {
+  return fetch(url, {
     ...init,
     headers,
     cache: 'no-store',
     credentials: 'same-origin',
     redirect: 'error',
   })
+}
+
+export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const response = await apiResponse(path, init)
   const result = await response.json().catch(() => null)
   if (!response.ok) {
     if (response.status === 401) {

@@ -1,3 +1,5 @@
+import { api } from './api'
+
 export type Artwork = {
   url: string
   thumb?: string
@@ -32,11 +34,9 @@ export async function searchWorks(
   context?: HTMLFormElement | null,
 ) {
   const value = (name: string) => (context?.elements.namedItem(name) as HTMLInputElement | null)?.value
-  const response = await fetch('/api/discover', {
+  return api<SearchResult>('/api/discover', {
     method: 'POST',
     signal,
-    cache: 'no-store',
-    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       q,
       category,
@@ -45,6 +45,4 @@ export async function searchWorks(
       force,
     }),
   })
-  if (!response.ok) throw new Error('检索暂不可用')
-  return (await response.json()) as SearchResult
 }

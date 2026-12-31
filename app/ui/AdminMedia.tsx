@@ -1,6 +1,10 @@
-import { useRef, useState, type FormEvent } from 'react'
-import { Check, Crop as CropIcon, ImagePlus, RotateCcw, Search, Upload, X } from 'lucide-react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { Check, Crop as CropIcon, ImagePlus, Images, LoaderCircle, Maximize2, RotateCcw, RotateCw, Search, Upload, X } from 'lucide-react'
 import { api } from './api'
+import { searchWorks, type Match } from './discovery'
+import { decode, type Picture } from './pictures'
+import { useGallery } from './useGallery'
+import './picker.css'
 import {
   base,
   center,
@@ -431,12 +435,280 @@ export function MediaDesk({ canEdit }: { canEdit: boolean }) {
   )
 }
 
+async function toUploadFile(picture: Picture): Promise<File> {
+  const allowed = ['image/jpeg', 'image/png', 'image/webp']
+  let blob = picture.blob
+  if (!allowed.includes(blob.type)) {
+    const bitmap = await decode(blob)
+    try {
+      const canvas = document.createElement('canvas')
+      canvas.width = bitmap.width
+      canvas.height = bitmap.height
+      const ctx = canvas.getContext('2d')
+      if (!ctx) throw Error('浏览器无法转换图片格式')
+      ctx.drawImage(bitmap, 0, 0)
+      blob = await new Promise<Blob>((resolve, reject) =>
+        canvas.toBlob(
+          (out) => (out ? resolve(out) : reject(Error('转换图片格式失败'))),
+          'image/webp',
+          0.92,
+        ),
+      )
+    } finally {
+      bitmap.close()
+    }
+  }
+  const ext = blob.type === 'image/png' ? 'png' : blob.type === 'image/webp' ? 'webp' : 'jpg'
+  const baseName = decodeURIComponent(new URL(picture.url).pathname.split('/').pop() || 'remote-cover')
+    .replace(/\.[^.]+$/, '')
+    .slice(0, 80)
+  return new File([blob], `${baseName || 'remote-cover'}.${ext}`, { type: blob.type })
+}
+
+function RemoteCoverPanel({
+  match,
+  title,
+  category,
+  busy,
+  onPick,
+}: {
+  match?: Match
+  title: string
+  category: string
+  busy: boolean
+  onPick: (picture: Picture) => void
+}) {
+  const [alternate, setAlternate] = useState<Match>()
+  const [expanded, setExpanded] = useState(false)
+  const [requested, setRequested] = useState(false)
+  const [word, setWord] = useState(title)
+  const [options, setOptions] = useState<Match[]>([])
+  const [message, setMessage] = useState('')
+  const [inspecting, setInspecting] = useState<{ picture: Picture; url: string }>()
+  const active = useRef<AbortController | null>(null)
+  const item = alternate || match
+  const { pictures, running, loading, note, retry } = useGallery(item, expanded || requested)
+  const best = pictures[0]
+
+  useEffect(() => {
+    setAlternate(undefined)
+    setRequested(false)
+  }, [match, category])
+
+  useEffect(() => {
+    setWord(title)
+  }, [title])
+
+  useEffect(() => () => active.current?.abort(), [])
+
+  useEffect(() => {
+    return () => {
+      if (inspecting?.url) URL.revokeObjectURL(inspecting.url)
+    }
+  }, [inspecting])
+
+  async function runSearch() {
+    if (!word.trim() || !category.trim()) return
+    active.current?.abort()
+    const job = (active.current = new AbortController())
+    setMessage('检索中…')
+    setOptions([])
+    try {
+      const { results } = await searchWorks(word.trim(), category.trim(), job.signal, true)
+      if (!job.signal.aborted) {
+        const rows = results.filter(
+          (r) => r.images.length || r.keys.some((k) => /^(?:openlibrary|tvmaze|musicbrainz):/.test(k)),
+        )
+        setOptions(rows)
+        setMessage(rows.length ? '请选择图库对应的作品' : '未找到可用封面')
+      }
+    } catch {
+      if (!job.signal.aborted) setMessage('检索失败，可继续手动上传')
+    }
+  }
+
+  function openPreview(picture: Picture) {
+    setInspecting((prev) => {
+      if (prev?.url) URL.revokeObjectURL(prev.url)
+      return { picture, url: URL.createObjectURL(picture.blob) }
+    })
+  }
+
+  return (
+    <div className="picker" data-album={category === '音乐'}>
+      <div className="picker-head">
+        <strong>联网抓图 / 候选封面</strong>
+        {(running || loading) && (
+          <span className="pic-loading">
+            <LoaderCircle size={13} className="am-spin" /> 正在抓取预览
+          </span>
+        )}
+        <button
+          type="button"
+          className="am-link"
+          aria-expanded={expanded}
+          onClick={() => {
+            setExpanded((v) => !v)
+            if (!expanded) setRequested(true)
+          }}
+        >
+          <Images size={15} />
+          {expanded ? '收起图库' : '候选图库'}
+          {pictures.length > 0 ? ' · ' + pictures.length : ''}
+        </button>
+      </div>
+      {item && !expanded && best && (
+        <div className="best-alt">
+          <img src={best.preview} alt="推荐封面" />
+          <span>
+            推荐封面 · {best.source} ({best.width} × {best.height})
+          </span>
+          <button type="button" className="am-link" onClick={() => openPreview(best)}>
+            <Maximize2 size={13} />
+            预览
+          </button>
+          <button type="button" className="am-link" disabled={busy} onClick={() => onPick(best)}>
+            使用此图
+          </button>
+        </div>
+      )}
+      {expanded && (
+        <div className="gallery">
+          <div className="gallery-search">
+            <input
+              className="am-input"
+              aria-label="封面关键词"
+              value={word}
+              placeholder="输入作品名称搜索联网封面"
+              maxLength={160}
+              onChange={(e) => {
+                active.current?.abort()
+                setMessage('')
+                setOptions([])
+                setWord(e.target.value)
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
+                  e.preventDefault()
+                  void runSearch()
+                }
+              }}
+            />
+            <button
+              type="button"
+              className="am-btn"
+              onClick={() => void runSearch()}
+              disabled={!category.trim() || !word.trim()}
+            >
+              <Search size={15} />
+              搜索封面
+            </button>
+          </div>
+          {message && <p role="status">{message}</p>}
+          {options.length > 0 && (
+            <div className="alt-works">
+              {options.map((v) => (
+                <button
+                  type="button"
+                  key={v.key}
+                  onClick={() => {
+                    setOptions([])
+                    setMessage('')
+                    setRequested(true)
+                    setAlternate(v)
+                  }}
+                >
+                  {[v.title, v.year, v.creator, v.source].filter(Boolean).join(' · ')}
+                </button>
+              ))}
+            </div>
+          )}
+          {item && (
+            <div className="gallery-sub">
+              <span>
+                {item.title}
+                {item.year ? ' · ' + item.year : ''}
+              </span>
+              <button type="button" className="am-link" onClick={retry}>
+                <RotateCw size={13} />
+                刷新图库
+              </button>
+            </div>
+          )}
+          {pictures.length > 0 && (
+            <div className="pic-grid">
+              {pictures.map((im, i) => (
+                <div key={im.url} className="pic-option">
+                  <button
+                    type="button"
+                    className="pic-pick"
+                    disabled={busy}
+                    aria-label={'使用封面 ' + (i + 1)}
+                    title={im.source + ' · ' + im.width + ' × ' + im.height + '（点击导入封面）'}
+                    onClick={() => onPick(im)}
+                  >
+                    <img src={im.preview} alt={im.source + '封面'} loading="lazy" />
+                  </button>
+                  <button
+                    type="button"
+                    className="pic-expand"
+                    aria-label={'预览封面 ' + (i + 1)}
+                    onClick={() => openPreview(im)}
+                  >
+                    <Maximize2 size={13} />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+          {item && !pictures.length && !running && !loading && !note && <p>暂无符合条件的封面</p>}
+        </div>
+      )}
+      {item && note && !running && !loading && (!pictures.length || expanded) && (
+        <p role="status">{note}，可手动上传或重新搜索。</p>
+      )}
+      {inspecting && (
+        <Dialog title="联网封面预览" close={() => setInspecting(undefined)} wide>
+          <div className="am-dialog-body am-stack">
+            <div className="am-photo am-original">
+              <img src={inspecting.url} alt={inspecting.picture.source + '封面预览'} />
+            </div>
+            <p className="am-sub">
+              来源：{inspecting.picture.source} · {inspecting.picture.width} × {inspecting.picture.height} ·{' '}
+              {inspecting.picture.license}
+            </p>
+          </div>
+          <footer className="am-dialog-actions">
+            <button type="button" className="am-btn" onClick={() => setInspecting(undefined)}>
+              关闭
+            </button>
+            <button
+              type="button"
+              className="am-btn am-solid"
+              disabled={busy}
+              onClick={() => {
+                const picked = inspecting.picture
+                setInspecting(undefined)
+                onPick(picked)
+              }}
+            >
+              导入为封面
+            </button>
+          </footer>
+        </Dialog>
+      )}
+    </div>
+  )
+}
+
 export function MediaInputs({
   draft,
+  match,
   change,
   block,
 }: {
   draft: Draft
+  match?: Match
   change: (change: Partial<Draft>) => void
   block: (b: boolean) => void
 }) {
@@ -489,6 +761,16 @@ export function MediaInputs({
     } finally {
       block(false)
       setBusy(undefined)
+    }
+  }
+  async function importRemote(picture: Picture) {
+    if (busy) return
+    fail(null)
+    try {
+      const file = await toUploadFile(picture)
+      await upload(file, 'cover')
+    } catch (e) {
+      fail(e)
     }
   }
   return (
@@ -588,6 +870,13 @@ export function MediaInputs({
           </div>
         )
       })}
+      <RemoteCoverPanel
+        match={match}
+        title={draft.title}
+        category={draft.category}
+        busy={!!busy}
+        onPick={(picture) => void importRemote(picture)}
+      />
       <p className="am-sub">上传 JPEG、PNG 或 WebP，单张不超过 8 MB。送审前需登记每张图片的授权。</p>
       <ErrorBox error={query.error} retry={query.reload} />
       <ErrorBox error={error} />

@@ -1,16 +1,15 @@
 import { useEffect, useState } from 'react'
+import { api } from './api'
 import type { Artwork, Match } from './discovery'
 import { checkSource, ranked, type Picture } from './pictures'
 
 async function more(key: string, signal: AbortSignal) {
-  const response = await fetch('/api/gallery', {
+  const result = await api<{ images: Artwork[] }>('/api/gallery', {
     method: 'POST',
     signal,
-    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ key }),
   })
-  if (!response.ok) throw Error('图库暂时不可用')
-  return ((await response.json()) as { images: Artwork[] }).images
+  return result.images
 }
 
 // Evaluate full-size pictures with at most three downloads in flight.

@@ -1,18 +1,40 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Check, Globe, ImageOff, LoaderCircle, RotateCw, X } from 'lucide-react'
 import { searchWorks, type Match, type SearchResult } from './discovery'
+import { getPicture } from './pictures'
 import './search.css'
 
 function ResultThumb({ item }: { item: Match }) {
+  const [blobUrl, setBlobUrl] = useState('')
   const [failed, setFailed] = useState(false)
   const cover = item.images[0]
   const src = cover?.thumb || cover?.url
+  useEffect(() => {
+    setBlobUrl('')
+    setFailed(false)
+    if (!src) return
+    const controller = new AbortController()
+    let objectUrl = ''
+    getPicture(src, true, controller.signal)
+      .then((blob) => {
+        if (controller.signal.aborted) return
+        objectUrl = URL.createObjectURL(blob)
+        setBlobUrl(objectUrl)
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setFailed(true)
+      })
+    return () => {
+      controller.abort()
+      if (objectUrl) URL.revokeObjectURL(objectUrl)
+    }
+  }, [src])
   return (
     <span className="find-thumb">
-      {!src || failed ? (
+      {!blobUrl || failed ? (
         <ImageOff size={16} />
       ) : (
-        <img src={src} loading="lazy" alt="" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
+        <img src={blobUrl} loading="lazy" alt="" onError={() => setFailed(true)} />
       )}
     </span>
   )
@@ -38,7 +60,7 @@ export function TitleSearch({
   const [attempt, retry] = useState(0)
   const [open, show] = useState(false)
   const [pending, setPending] = useState(false)
-  const [error, setError] = useState(false)
+  const [error, setError] = useState('')
   const [active, select] = useState(-1)
   const [data, setData] = useState<SearchResult>()
   const field = useRef<HTMLInputElement>(null)
@@ -65,7 +87,7 @@ export function TitleSearch({
     const seq = ++sequence.current
     setData(undefined)
     select(-1)
-    setError(false)
+    setError('')
     setPending(false)
     if (!edited || composing || !keyword || !category.trim()) return
     const controller = new AbortController()
@@ -78,8 +100,9 @@ export function TitleSearch({
             setData(payload)
             if (payload.results[0]?.confident) best.current(payload.results[0])
           })
-          .catch(() => {
-            if (!controller.signal.aborted && seq === sequence.current) setError(true)
+          .catch((e) => {
+            if (!controller.signal.aborted && seq === sequence.current)
+              setError(e instanceof Error ? e.message : '网络检索暂不可用')
           })
           .finally(() => {
             if (seq === sequence.current && !controller.signal.aborted) setPending(false)
@@ -196,7 +219,7 @@ export function TitleSearch({
               {pending
                 ? '正在检索…'
                 : error
-                  ? '网络检索暂不可用，可继续手填'
+                  ? error + '，可继续手填'
                   : matches.length
                     ? category +
                       ' · ' +
